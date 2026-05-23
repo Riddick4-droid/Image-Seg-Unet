@@ -1,0 +1,48 @@
+# dvc.yaml
+stages:
+  ingest:
+    cmd: python -m main ingest --config config/configs.yaml
+    deps:
+      - src/main/main.py
+      - src/data/data_ingestion.py
+      - src/exceptions.py
+      - src/utils/logger.py
+      - src/utils/utils.py
+      - config/configs.yaml
+    outs:
+      - data/raw:
+          cache: false   # symlink, track the link itself
+    always_changed: false
+
+  train:
+    cmd: python main.py train --config config/configs.yaml
+    deps:
+      - src/main/main.py
+      - src/data/dataset.py
+      - src/model/unet_model.py
+      - src/loss/losses.py
+      - src/metrics/metrics.py
+      - src/trainer/trainer.py
+      - config/configs.yaml
+      - data/raw            # dependency on the symlink
+    outs:
+      - test_models/UNetCustom_best_model.pt
+    metrics:
+      - metrics.json:
+          cache: false
+    always_changed: false
+
+  evaluate:
+    cmd: python main.py evaluate --config config/configs.yaml --checkpoint test_models/UNetCustom_best_model.pt
+    deps:
+      - src/main/main.py
+      - src/evaluate/evaluate.py
+      - test_models/UNetCustom_best_model.pt
+      - data/raw
+      - config/configs.yaml
+    outs:
+      - outputs/overlays.png  # optional: could save evaluation plots
+    metrics:
+      - eval_metrics.json:
+          cache: false
+    always_changed: false

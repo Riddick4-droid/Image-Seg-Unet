@@ -1,0 +1,56 @@
+##this is the confgi.yaml file which has all the configurations
+
+# configs/config.yaml
+# All parameters for the U‑Net image segmentation project
+
+# --- Dataset ---
+dataset:
+  name: "ipythonx/carvana-image-masking-png"   # Kaggle dataset ID
+  raw_dir: "data/raw"                                      # Original downloaded data
+  processed_dir: "data/processed"                          # Optional preprocessed splits
+
+# --- Model Architecture ---
+model:
+  n_channels: 3                                            # RGB input
+  n_classes: 1                                             # Binary mask
+  base_filters: 64                                         # Filters in first encoder block
+
+# --- Training ---
+training:
+  image_size: [256, 256]                                   # Resize images to (height, width)
+  batch_size: 8                                            # CPU‑friendly batch size
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  augment: true                                            # Apply data augmentation on training set
+  # Loss configuration
+  loss:
+    bce_weight: 0.5
+    dice_weight: 0.5
+  # Optimizer (only Adam supported in this version)
+  optimizer: "adam"
+  # Learning rate scheduler
+  scheduler:
+    type: "ReduceLROnPlateau"
+    factor: 0.5
+    patience: 3
+  # Validation split
+  val_split: 0.2
+  random_seed: 42
+
+# --- Evaluation ---
+evaluation:
+  threshold: 0.5                                           # Probability threshold to binarize mask
+
+# --- Experiment Tracking ---
+tracking:
+  mlflow:
+    enabled: true
+    tracking_uri: "sqlite:///tracking/mlruns.db"           # Local SQLite for simplicity/you can use the ec2 public dns
+    experiment_name: "unet-carvana"                       #name of the experiment for mlflow
+  tensorboard:
+    enabled: false
+    log_dir: "tracking/tensorboard"
+
+# --- Saving ---
+model_save_dir: "models" #directory for saving the trained models

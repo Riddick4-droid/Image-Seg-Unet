@@ -1,0 +1,9 @@
+#This sets up a local remote (you can later replace it with S3, GCS, etc.) where DVC will store versions of large files.
+
+#Creates a directory dvc_storage/ in the project root where DVC stores all tracked data and model versions.
+#autostage = true lets DVC automatically stage .dvc files after commands like dvc add.
+[core]
+    remote = localremote
+    autostage = true
+['remote "localremote"']
+    url = ./dvc_storage
