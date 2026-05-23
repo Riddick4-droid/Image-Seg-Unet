@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# model weights
+*.pt
+*.pth
+*.ckpt
+
+# checkpoints
+models/
+test_models/
+
+# datasets
+data/raw/
