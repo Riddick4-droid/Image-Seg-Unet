@@ -44,7 +44,7 @@ def load_checkpoint(checkpoint_path: str, device: torch.device)->tuple:
     checkpoint_path = Path(checkpoint_path)
     if not checkpoint_path.exists():
         raise ProjectException(f"checkpoint not found: {checkpoint_path.resolve()}")
-    checkpoint = torch.load(checkpoint_path, map_location=device)
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
 
     #extract model config
     model_config = checkpoint.get("config",{}).get("model",{}) #get the model configs like the n_classes, base_filters, etc

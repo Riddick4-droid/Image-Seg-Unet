@@ -18,7 +18,7 @@ model:
 # --- Training ---
 training:
   image_size: [256, 256]                                   # Resize images to (height, width)
-  batch_size: 8                                            # CPU‑friendly batch size
+  batch_size: 8                                            # This is a CPU‑friendly batch size
   epochs: 20
   learning_rate: 0.001
   weight_decay: 0.0001
@@ -54,3 +54,5 @@ tracking:
 
 # --- Saving ---
 model_save_dir: "models" #directory for saving the trained models
+
+#---AWS-SAGEMAKER---

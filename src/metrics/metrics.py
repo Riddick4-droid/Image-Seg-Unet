@@ -69,8 +69,9 @@ def get_metrics(config:dict=None):
         "dice": dice_coefficient,
         "pixel_accuracy": pixel_accuracy
     }
+
+#always test to see if it returns the right things
 if __name__ == "__main__":
-    # Quick test
     pred = torch.randn(2, 1, 256, 256)
     target = torch.randint(0, 2, (2, 1, 256, 256)).float()
     print(f"IoU: {iou_score(pred, target):.4f}")

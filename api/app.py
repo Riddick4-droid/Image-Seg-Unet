@@ -77,6 +77,7 @@ app = FastAPI(
 )
 
 #anytime westart the app we need to load the model
+#The model is loaded once at startup and reused for all requests, keeping latency low.
 @app.on_event("startup")
 async def startup_event():
     global MODEL, IMAGE_SIZE

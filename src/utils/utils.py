@@ -13,7 +13,7 @@ from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-def load_config(config_path: str = "configs/config.yaml") -> dict:
+def load_config(config_path: str = "config/configs.yaml") -> dict:
     """
     Load the YAML configuration file and return it as a dictionary.
 
